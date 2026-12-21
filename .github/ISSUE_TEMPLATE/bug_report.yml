@@ -1,0 +1,29 @@
+name: Something went wrong
+description: A wrong import, no import, or the wrong list of choices.
+labels: [bug]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Kotlin, TypeScript, JavaScript]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: The name, what was imported, and what you expected
+      placeholder: "Pressed Option+Enter on Instant: got kotlin.time.Instant, expected java.time.Instant"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug output
+      description: Turn on `importAssist.debug` and paste the lines from the Import Assist output channel.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Editor, Import Assist and language extension versions
+      placeholder: "Cursor 2.x, Import Assist 0.1.0, Kotlin by JetBrains 0.0.245"
