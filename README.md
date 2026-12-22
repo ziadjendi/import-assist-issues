@@ -39,7 +39,8 @@ red underline until you press Option+Enter. Turn this off with `importAssist.aut
 
 Never `import *`, `import * as`, or a whole package. For TypeScript, when a name is both re-exported by an
 `index` file (a barrel) and declared in its own file, it is imported from its own file
-(`@/lib/theme`, not `@/lib`). Internal paths of packages (`lodash/_baseGet`, `pkg/dist/...`) and JDK
+(`@/lib/theme`, not `@/lib`). For packages it is the public entry (`@acme/client/testing`, not a file behind it).
+Internal paths of packages (`lodash/_baseGet`, `pkg/dist/...`) and JDK
 internals (`sun.*`, `java.awt.*`) are never offered.
 
 **In the right place.** Kotlin imports go in ktlint and IntelliJ order, so ktlint passes. TypeScript
